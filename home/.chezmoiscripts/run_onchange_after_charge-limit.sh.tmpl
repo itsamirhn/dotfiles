@@ -1,7 +1,11 @@
-{{ $vendor := "/sys/class/dmi/id/sys_vendor" -}}
-{{ if and (stat $vendor) (eq (include $vendor | trim) "Framework") -}}
+{{ if .chargeLimit -}}
+{{ $kernel := false -}}
+{{ range glob "/sys/class/power_supply/BAT*" -}}
+{{ if stat (joinPath . "charge_control_end_threshold") }}{{ $kernel = true }}{{ end -}}
+{{ end -}}
 #!/bin/sh
 set -eu
+{{ if not $kernel -}}
 {{ if eq .chezmoi.osRelease.id "fedora" -}}
 command -v framework_tool >/dev/null || {
   sudo dnf config-manager addrepo --overwrite --id=terra --save-filename=terra \
@@ -15,14 +19,19 @@ command -v framework_tool >/dev/null || {
 {{ else if eq .chezmoi.osRelease.id "arch" -}}
 sudo pacman -S --needed framework-system
 {{ end -}}
+{{ end -}}
 sudo tee /etc/systemd/system/charge-limit.service >/dev/null <<'UNIT'
 [Unit]
 Description=Set battery charge limit
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/framework_tool --driver cros-ec --charge-limit 80
-
+{{ if not $kernel -}}
+ExecStart=/usr/bin/framework_tool --driver cros-ec --charge-limit {{ .chargeLimit }}
+{{ else -}}
+# Clear the start threshold first, so it is never above the new limit
+ExecStart=/bin/sh -ec 'for b in /sys/class/power_supply/BAT*; do s=$$b/charge_control_start_threshold; [ ! -e $$s ] || echo 0 >$$s; echo {{ .chargeLimit }} >$$b/charge_control_end_threshold; [ ! -e $$s ] || echo {{ sub .chargeLimit 5 }} >$$s; done'
+{{ end }}
 [Install]
 WantedBy=multi-user.target
 UNIT

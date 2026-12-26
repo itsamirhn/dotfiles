@@ -4,3 +4,4 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
     gitName = {{ promptStringOnce . "gitName" "Git user name" | quote }}
     gitEmail = {{ promptStringOnce . "gitEmail" "Git email" | quote }}
     signingKey = {{ promptStringOnce . "signingKey" "SSH public key for signing commits (empty to skip)" | quote }}
+    chargeLimit = {{ promptIntOnce . "chargeLimit" "Battery charge limit in percent (0 to skip)" }}
