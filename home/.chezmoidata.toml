@@ -1,4 +1,4 @@
-flatpaks = ["com.brave.Browser", "org.telegram.desktop"]
+flatpaks = ["com.brave.Browser", "org.telegram.desktop", "org.videolan.VLC"]
 
 [versions]
 ohmyzsh = "85eb471f60886ff4344dc7ede65b247640ccb287"
