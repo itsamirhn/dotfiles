@@ -9,3 +9,6 @@ cargo install --locked fd-find@{{ .versions.fd }} stylua@{{ .versions.stylua }} 
 tldr --update
 
 npm install -g --prefix "$HOME/.local" --allow-scripts=@opencode/cli pyright@{{ .versions.pyright }} @opencode/cli@{{ .versions.opencode }}
+
+# mise config: {{ include "dot_config/mise/config.toml" | sha256sum }}
+mise install --yes

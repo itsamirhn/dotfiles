@@ -1,2 +1,4 @@
+Include ~/.ssh/config.d/*
+
 Match host * exec "test -z \"$SSH_CONNECTION\""
 	IdentityAgent ~/.1password/agent.sock

@@ -1,7 +1,9 @@
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 zstyle ':omz:update' mode disabled
-plugins=(git fzf z sudo extract zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git fzf z sudo extract mise ${commands[docker]:+docker} ${commands[docker]:+docker-compose} zsh-autosuggestions zsh-syntax-highlighting)
 source "$ZSH/oh-my-zsh.sh"
 
 export EDITOR=nvim
+
+[ ! -f ~/.zshrc.local ] || source ~/.zshrc.local

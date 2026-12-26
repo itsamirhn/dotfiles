@@ -1,4 +1,4 @@
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH:/usr/lib/rustup/bin"
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$HOME/.cargo/bin:$PATH:/usr/lib/rustup/bin"
 
 if [ -z "$SSH_CONNECTION" ] && [ -S "$HOME/.1password/agent.sock" ]; then
   export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"

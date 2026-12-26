@@ -4,8 +4,11 @@ set -eu
 [ -f /etc/yum.repos.d/tailscale.repo ] ||
   sudo dnf config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
 sudo dnf config-manager setopt tailscale-stable.includepkgs=tailscale
-sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale
+[ -f /etc/yum.repos.d/mise.repo ] ||
+  sudo dnf config-manager addrepo --from-repofile=https://mise.jdx.dev/rpm/mise.repo
+sudo dnf config-manager setopt mise-repo.includepkgs=mise
+sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale mise libatomic uv
 {{ else if eq .chezmoi.osRelease.id "arch" -}}
-sudo pacman -Syu --needed zsh git github-cli neovim fzf ripgrep tree-sitter-cli gcc make nodejs npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale
+sudo pacman -Syu --needed zsh git github-cli neovim fzf ripgrep tree-sitter-cli gcc make nodejs npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale mise uv
 {{ end -}}
 [ ! -d /run/systemd/system ] || sudo systemctl enable --now tailscaled
