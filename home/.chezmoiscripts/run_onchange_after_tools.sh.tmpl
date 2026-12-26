@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+
+command -v rustup >/dev/null || rustup-init -y --no-modify-path --default-toolchain none
+rustup default {{ .versions.rust }}
+rustup component add rust-analyzer rust-src rustfmt
+cargo install --locked fd-find@{{ .versions.fd }} stylua@{{ .versions.stylua }} tealdeer@{{ .versions.tealdeer }}
+tldr --update
+
+npm install -g --prefix "$HOME/.local" --allow-scripts=@opencode/cli pyright@{{ .versions.pyright }} @opencode/cli@{{ .versions.opencode }}

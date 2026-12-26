@@ -1,0 +1,16 @@
+flatpaks = ["com.brave.Browser", "org.telegram.desktop"]
+signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPm94YQYzIknenD1Ek3oNSo0gBIBSaGFqEFXxCJTuVo7"
+
+[versions]
+ohmyzsh = "85eb471f60886ff4344dc7ede65b247640ccb287"
+ohmytmux = "58a3dcc0d718ec0fa1c0d5a2fddd640a1ad7a5b7"
+nerdFonts = "v3.5.1"
+hackSha256 = "cdd389472e10e2261520140ff1b382b4f8a226af5fd0b2735b975d31151d9c3c"
+rust = "1.101.0"
+fd = "10.5.2"
+stylua = "2.7.0"
+tealdeer = "1.9.1"
+pyright = "1.1.414"
+opencode = "2.6.7"
+zshAutosuggestions = "e52ee8ca55bcc56a17c828767a3f98f22a68d4eb"
+zshSyntaxHighlighting = "db085e4661f6aafd24e5acb5b2e17e4dd5dddf3e"

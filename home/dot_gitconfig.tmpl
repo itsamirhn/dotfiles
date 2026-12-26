@@ -1,0 +1,15 @@
+{{- $signer := "/opt/1Password/op-ssh-sign" -}}
+[user]
+	name = {{ .gitName }}
+	email = {{ .gitEmail }}
+{{- if stat $signer }}
+	signingkey = {{ .signingKey }}
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = {{ $signer }}
+[commit]
+	gpgsign = true
+{{- end }}
+[url "git@github.com:itsamirhn/"]
+	pushInsteadOf = https://github.com/itsamirhn/

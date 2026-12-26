@@ -1,0 +1,5 @@
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[data]
+    gitName = {{ promptStringOnce . "gitName" "Git user name" | quote }}
+    gitEmail = {{ promptStringOnce . "gitEmail" "Git email" | quote }}

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+{{ if eq .chezmoi.osRelease.id "fedora" -}}
+[ -f /etc/yum.repos.d/tailscale.repo ] ||
+  sudo dnf config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+sudo dnf config-manager setopt tailscale-stable.includepkgs=tailscale
+sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale
+{{ else if eq .chezmoi.osRelease.id "arch" -}}
+sudo pacman -Syu --needed zsh git github-cli neovim fzf ripgrep tree-sitter-cli gcc make nodejs npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale
+{{ end -}}
+[ ! -d /run/systemd/system ] || sudo systemctl enable --now tailscaled

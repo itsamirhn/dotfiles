@@ -1,0 +1,28 @@
+[".oh-my-zsh"]
+    type = "archive"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/{{ .versions.ohmyzsh }}.tar.gz"
+    stripComponents = 1
+
+[".local/share/tmux/oh-my-tmux"]
+    type = "archive"
+    url = "https://github.com/gpakosz/.tmux/archive/{{ .versions.ohmytmux }}.tar.gz"
+    stripComponents = 1
+
+[".local/share/fonts/HackNerdFont"]
+    type = "archive"
+    url = "https://github.com/ryanoasis/nerd-fonts/releases/download/{{ .versions.nerdFonts }}/Hack.tar.xz"
+    checksum.sha256 = "{{ .versions.hackSha256 }}"
+
+[".oh-my-zsh/custom/plugins/zsh-autosuggestions"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-autosuggestions/archive/{{ .versions.zshAutosuggestions }}.tar.gz"
+    stripComponents = 1
+
+[".oh-my-zsh/custom/plugins/zsh-syntax-highlighting"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/{{ .versions.zshSyntaxHighlighting }}.tar.gz"
+    stripComponents = 1
+
+["w/nvim"]
+    type = "git-repo"
+    url = "https://github.com/itsamirhn/nvim.git"
