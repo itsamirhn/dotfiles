@@ -23,6 +23,6 @@ Then:
 
 - Edit: `chezmoi edit --apply ~/.zshrc`
 - Sync: `chezmoi update` (`-R` also pulls Neovim)
-- Change versions or Flatpak apps: edit `home/.chezmoidata.toml`, then `chezmoi apply`
+- Change versions or Flatpak apps (Fedora only): edit `home/.chezmoidata.toml`, then `chezmoi apply`
 - Machine-only settings: put them in `~/.zshrc.local` and `~/.ssh/config.d/`, which stay out of this repo
 - Neovim: edit, commit and push in `~/w/nvim`

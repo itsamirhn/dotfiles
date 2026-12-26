@@ -4,9 +4,6 @@ set -eu
 [ -f /etc/yum.repos.d/tailscale.repo ] ||
   sudo dnf config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
 sudo dnf config-manager setopt tailscale-stable.includepkgs=tailscale
-[ -f /etc/yum.repos.d/mise.repo ] ||
-  sudo dnf config-manager addrepo --from-repofile=https://mise.jdx.dev/rpm/mise.repo
-sudo dnf config-manager setopt mise-repo.includepkgs=mise
 [ -f /etc/yum.repos.d/vscode.repo ] ||
   sudo dnf config-manager addrepo --id=code --save-filename=vscode \
     --set=name='Visual Studio Code' \
@@ -14,8 +11,15 @@ sudo dnf config-manager setopt mise-repo.includepkgs=mise
     --set=gpgcheck=1 \
     --set=gpgkey=https://packages.microsoft.com/keys/microsoft.asc
 sudo dnf config-manager setopt code.includepkgs=code
-sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale mise libatomic uv code
+[ -f /etc/yum.repos.d/claude-code.repo ] ||
+  sudo dnf config-manager addrepo --id=claude-code --save-filename=claude-code \
+    --set=name='Claude Code' \
+    --set=baseurl=https://downloads.claude.ai/claude-code/rpm/latest \
+    --set=gpgcheck=1 \
+    --set=gpgkey=https://downloads.claude.ai/keys/claude-code.asc
+sudo dnf config-manager setopt claude-code.includepkgs=claude-code
+sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale uv code claude-code
 {{ else if eq .chezmoi.osRelease.id "arch" -}}
-sudo pacman -Syu --needed zsh git github-cli neovim fzf ripgrep tree-sitter-cli gcc make nodejs npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale mise uv
+sudo pacman -Syu --needed zsh git github-cli neovim fzf ripgrep tree-sitter-cli gcc make nodejs npm tmux kitty-terminfo rustup ruff curl tailscale uv
 {{ end -}}
 [ ! -d /run/systemd/system ] || sudo systemctl enable --now tailscaled

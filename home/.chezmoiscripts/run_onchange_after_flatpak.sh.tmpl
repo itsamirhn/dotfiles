@@ -1,5 +1,7 @@
+{{ if eq .chezmoi.osRelease.id "fedora" -}}
 #!/bin/sh
 set -eu
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 sudo flatpak remote-modify --enable --no-filter flathub
 sudo flatpak install -y --noninteractive flathub {{ join " " .flatpaks }}
+{{ end -}}
