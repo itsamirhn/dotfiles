@@ -1,0 +1,5 @@
+{{ if eq .chezmoi.osRelease.id "fedora" -}}
+#!/bin/sh
+set -eu
+xdg-mime default brave-browser.desktop x-scheme-handler/http x-scheme-handler/https
+{{ end -}}

@@ -18,7 +18,10 @@ sudo dnf config-manager setopt code.includepkgs=code
     --set=gpgcheck=1 \
     --set=gpgkey=https://downloads.claude.ai/keys/claude-code.asc
 sudo dnf config-manager setopt claude-code.includepkgs=claude-code
-sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale uv code claude-code
+[ -f /etc/yum.repos.d/brave-browser.repo ] ||
+  sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+sudo dnf config-manager setopt brave-browser.includepkgs=brave-browser,brave-keyring
+sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale uv code claude-code brave-browser
 {{ else if eq .chezmoi.osRelease.id "arch" -}}
 sudo pacman -Syu --needed zsh git github-cli neovim fzf ripgrep tree-sitter-cli gcc make nodejs npm tmux kitty-terminfo rustup ruff curl tailscale uv
 {{ end -}}
