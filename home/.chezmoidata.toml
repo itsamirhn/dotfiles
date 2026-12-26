@@ -1,5 +1,4 @@
 flatpaks = ["com.brave.Browser", "org.telegram.desktop"]
-signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPm94YQYzIknenD1Ek3oNSo0gBIBSaGFqEFXxCJTuVo7"
 
 [versions]
 ohmyzsh = "85eb471f60886ff4344dc7ede65b247640ccb287"

@@ -7,8 +7,12 @@
 With `git` and `curl` installed:
 
 ```sh
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin -t v2.75.0 -- init --apply -S ~/w/dotfiles itsamirhn
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin -t v2.75.0 -- init -S ~/w/dotfiles itsamirhn
+~/.local/bin/chezmoi diff
+~/.local/bin/chezmoi apply
 ```
+
+Review the diff before applying: the scripts use `sudo`.
 
 Then:
 
