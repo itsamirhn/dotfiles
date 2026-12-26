@@ -7,7 +7,14 @@ sudo dnf config-manager setopt tailscale-stable.includepkgs=tailscale
 [ -f /etc/yum.repos.d/mise.repo ] ||
   sudo dnf config-manager addrepo --from-repofile=https://mise.jdx.dev/rpm/mise.repo
 sudo dnf config-manager setopt mise-repo.includepkgs=mise
-sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale mise libatomic uv
+[ -f /etc/yum.repos.d/vscode.repo ] ||
+  sudo dnf config-manager addrepo --id=code --save-filename=vscode \
+    --set=name='Visual Studio Code' \
+    --set=baseurl=https://packages.microsoft.com/yumrepos/vscode \
+    --set=gpgcheck=1 \
+    --set=gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+sudo dnf config-manager setopt code.includepkgs=code
+sudo dnf install -y zsh git gh neovim fzf ripgrep tree-sitter-cli gcc make nodejs nodejs-npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale mise libatomic uv code
 {{ else if eq .chezmoi.osRelease.id "arch" -}}
 sudo pacman -Syu --needed zsh git github-cli neovim fzf ripgrep tree-sitter-cli gcc make nodejs npm tmux kitty rustup ruff wl-clipboard curl flatpak tailscale mise uv
 {{ end -}}
