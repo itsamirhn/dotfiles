@@ -1,0 +1,32 @@
+{{ $vendor := "/sys/class/dmi/id/sys_vendor" -}}
+{{ if and (stat $vendor) (eq (include $vendor | trim) "Framework") -}}
+#!/bin/sh
+set -eu
+{{ if eq .chezmoi.osRelease.id "fedora" -}}
+command -v framework_tool >/dev/null || {
+  sudo dnf config-manager addrepo --overwrite --id=terra --save-filename=terra \
+    --set=name=Terra \
+    --set='baseurl=https://repos.fyralabs.com/terra$releasever' \
+    --set=gpgcheck=1 \
+    --set='gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc'
+  sudo dnf config-manager setopt terra.includepkgs=framework-system
+  sudo dnf install -y framework-system
+}
+{{ else if eq .chezmoi.osRelease.id "arch" -}}
+sudo pacman -S --needed framework-system
+{{ end -}}
+sudo tee /etc/systemd/system/charge-limit.service >/dev/null <<'UNIT'
+[Unit]
+Description=Set battery charge limit
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/framework_tool --driver cros-ec --charge-limit 80
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+sudo systemctl daemon-reload
+sudo systemctl enable charge-limit.service
+sudo systemctl restart charge-limit.service
+{{ end -}}
