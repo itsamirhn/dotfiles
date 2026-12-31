@@ -1,0 +1,12 @@
+#!/bin/sh
+# Sets the subtitle font and text direction (2 = auto) and keeps the rest of VLC's own settings.
+awk '
+  /^#?freetype-font=/ { print "freetype-font=Vazirmatn"; font = 1; next }
+  /^#?freetype-text-direction=/ { print "freetype-text-direction=2"; direction = 1; next }
+  { print }
+  END {
+    if (!font || !direction) print "[freetype]"
+    if (!font) print "freetype-font=Vazirmatn"
+    if (!direction) print "freetype-text-direction=2"
+  }
+'
